@@ -1,0 +1,5 @@
+Date,ServiceName,ResourceGroupName,CostInBillingCurrency,BillingCurrency
+2026-03-01,Virtual Machines,rg-app,12.50,CAD
+2026-03-02,Storage,rg-data,"3.25",CAD
+2026-03-02,Storage,rg-data,0,CAD
+03/03/2026,Virtual Machines,rg-app,11.00,CAD

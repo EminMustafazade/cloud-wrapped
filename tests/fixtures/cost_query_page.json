@@ -1,0 +1,19 @@
+{
+  "id": "subscriptions/sub-1/providers/Microsoft.CostManagement/query/abc",
+  "properties": {
+    "nextLink": null,
+    "columns": [
+      {"name": "Cost", "type": "Number"},
+      {"name": "UsageDate", "type": "Number"},
+      {"name": "ServiceName", "type": "String"},
+      {"name": "ResourceGroupName", "type": "String"},
+      {"name": "Currency", "type": "String"}
+    ],
+    "rows": [
+      [12.5, 20260301, "Virtual Machines", "RG-App", "CAD"],
+      [0, 20260301, "Bandwidth", "rg-app", "CAD"],
+      [3.25, 20260302, "Storage", "rg-data", "CAD"],
+      [1.1, 20260302, "Azure DNS", "", "CAD"]
+    ]
+  }
+}

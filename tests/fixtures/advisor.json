@@ -1,0 +1,9 @@
+[
+  {"category": "Cost", "impactedValue": "vm-build-01",
+   "shortDescription": {"problem": "Underutilized VM", "solution": "Right-size or shutdown underutilized virtual machines"},
+   "extendedProperties": {"annualSavingsAmount": "1200", "savingsCurrency": "CAD"}},
+  {"category": "Cost", "impactedValue": "disk-old",
+   "shortDescription": {"problem": "Unattached disk", "solution": "Delete unattached disks"},
+   "extendedProperties": {"annualSavingsAmount": "300.5"}},
+  {"category": "Cost", "impactedValue": "x", "shortDescription": {"problem": "No savings"}, "extendedProperties": {}}
+]
