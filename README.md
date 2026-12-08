@@ -6,6 +6,8 @@ Point it at a subscription and it builds a year-in-review story: what you spent,
 
 ![Cloud Wrapped card](docs/card-demo.png)
 
+![How it works](docs/architecture.png)
+
 ## Try it
 
 ```bash
