@@ -146,7 +146,8 @@ def _month_chart(w: Wrapped) -> str:
     return f'<svg viewBox="0 0 600 320" class="chart" role="img" aria-label="Monthly spend">{"".join(parts)}</svg>'
 
 
-def story_html(w: Wrapped, p: Personality, roast_lines: list[str], tip: str, ai_used: bool, card: str) -> str:
+def story_html(w: Wrapped, p: Personality, roast_lines: list[str], tip: str, ai_used: bool, card: str,
+               mode: str = "roast") -> str:
     year = w.end.year
     top_svc, top_cost = w.top_services[0]
     slides = []
@@ -175,7 +176,8 @@ def story_html(w: Wrapped, p: Personality, roast_lines: list[str], tip: str, ai_
     slides.append(f'<p class="pre">Your cloud personality</p><div class="mid accent">{_esc(p.name)}</div>'
                   f'<p class="sub">{_esc(p.tagline)}</p><p class="why">Because {_esc(p.why)}.</p>')
     roast = "".join(f"<li>{_esc(l)}</li>" for l in roast_lines)
-    slides.append(f'<p class="pre">The roast{" (written by AI)" if ai_used else ""}</p><ul class="roast">{roast}</ul>')
+    heading = "The roast" if mode == "roast" else "Honestly? You crushed it"
+    slides.append(f'<p class="pre">{heading}{" (written by AI)" if ai_used else ""}</p><ul class="roast">{roast}</ul>')
     if w.savings_total:
         items = "".join(f'<li><span>{_esc(s.title)}</span><b>{_esc(money(s.annual_savings, w.currency))}/yr</b></li>'
                         for s in w.savings)

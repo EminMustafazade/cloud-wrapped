@@ -1,4 +1,7 @@
-"""The roast. Template lines always work; an LLM makes them funnier if you configure one.
+"""The roast (or the hype). Template lines always work; an LLM makes them funnier if you configure one.
+
+How the year went decides the tone: a wasteful year gets roasted, a tidy one gets hyped up.
+Everything stays PG.
 
 Set AI_API_KEY (and AI_ENDPOINT for Azure OpenAI) to turn it on, same variables as
 ai-terraform-pr-reviewer:
@@ -42,6 +45,48 @@ def facts(w: Wrapped, p: Personality) -> dict:
     return f
 
 
+def waste_signals(w: Wrapped) -> list[str]:
+    """The reasons a year deserves a roast. Two or more and it's roast mode."""
+    found = []
+    if w.spike and w.spike.times_normal >= 3:
+        found.append("a big spike")
+    if w.weekend_share > 0.27:
+        found.append("full-price weekends")
+    if w.total and w.savings_total / w.total > 0.10:
+        found.append("lots of Advisor savings left on the table")
+    if w.fastest_grower and w.fastest_grower[1] and w.fastest_grower[2] / w.fastest_grower[1] > 3:
+        found.append("a service that grew more than 3x")
+    if w.top_services and w.top_services[0][1] / w.total > 0.6:
+        found.append("one service eating most of the bill")
+    return found
+
+
+def decide_mode(w: Wrapped, requested: str = "auto") -> str:
+    if requested in ("roast", "hype"):
+        return requested
+    return "roast" if len(waste_signals(w)) >= 2 else "hype"
+
+
+def template_hype(w: Wrapped, p: Personality) -> list[str]:
+    lines = []
+    if not w.spike:
+        lines.append(f"{w.days} days and not one wild spike. Your bill was steadier than most people's sleep schedule.")
+    else:
+        lines.append(f"Your worst day was only {w.spike.times_normal:.1f}x a normal one. Some teams would frame that.")
+    if w.weekend_share <= 0.27:
+        lines.append(f"Only {w.weekend_share:.0%} of your spend landed on weekends. Your resources know how to rest.")
+    else:
+        lines.append(f"You kept it to {w.service_count} services. No shiny-object syndrome here.")
+    if w.total and w.savings_total / w.total <= 0.10:
+        if w.savings_total:
+            lines.append(f"Azure Advisor could only find {money(w.savings_total, w.currency)} a year to cut. You left it almost nothing to do.")
+        else:
+            lines.append("Azure Advisor had zero cost tips for you. It's basically bored.")
+    else:
+        lines.append(f"{money(w.daily_avg, w.currency)} a day, every day, no drama. That's what good platform work looks like.")
+    return lines[:3]
+
+
 def template_roast(w: Wrapped, p: Personality) -> list[str]:
     lines = []
     top, cost = w.top_services[0]
@@ -60,14 +105,19 @@ def template_roast(w: Wrapped, p: Personality) -> list[str]:
     return lines[:3]
 
 
-SYSTEM_PROMPT = """You write the roast slide for a "Cloud Wrapped", a Spotify-Wrapped-style recap of a year of Azure spending.
-Write exactly 3 short lines (max 22 words each). Funny, a bit cheeky, never mean, workplace-safe.
+SYSTEM_PROMPT = """You write one slide for a "Cloud Wrapped", a Spotify-Wrapped-style recap of a year of Azure spending.
+The facts include "mode".
+- mode "roast": the year had some waste. Tease them about it, playful and cheeky, never mean.
+- mode "hype": the year was well run. Hype them up like a proud coach, specific and genuine, not cheesy.
+Write exactly 3 short lines (max 22 words each).
+Keep it PG: family friendly, no swearing, no innuendo, nothing about anyone's job being at risk.
 Use ONLY the numbers and facts given. Do not invent numbers, services, dates or causes.
 Then one practical tip (max 25 words) based on the facts.
-Reply as JSON: {"roast": ["line 1", "line 2", "line 3"], "tip": "..."}"""
+Reply as JSON: {"lines": ["line 1", "line 2", "line 3"], "tip": "..."}"""
 
 
-def ai_roast(w: Wrapped, p: Personality, env=os.environ, opener=urllib.request.urlopen) -> tuple[list[str], str] | None:
+def ai_roast(w: Wrapped, p: Personality, env=os.environ, opener=urllib.request.urlopen,
+             mode: str = "roast") -> tuple[list[str], str] | None:
     key = env.get("AI_API_KEY")
     if not key:
         return None
@@ -90,7 +140,7 @@ def ai_roast(w: Wrapped, p: Personality, env=os.environ, opener=urllib.request.u
         "response_format": {"type": "json_object"},
         "messages": [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": json.dumps(facts(w, p), indent=1)},
+            {"role": "user", "content": json.dumps({"mode": mode, **facts(w, p)}, indent=1)},
         ],
     }
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST")
@@ -103,7 +153,7 @@ def ai_roast(w: Wrapped, p: Personality, env=os.environ, opener=urllib.request.u
         content = data["choices"][0]["message"]["content"]
         content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content.strip())
         out = json.loads(content, strict=False)
-        roast = [str(x).strip() for x in out.get("roast", []) if str(x).strip()][:3]
+        roast = [str(x).strip() for x in (out.get("lines") or out.get("roast") or []) if str(x).strip()][:3]
         tip = str(out.get("tip", "")).strip()
         return (roast, tip) if len(roast) >= 2 else None
     except (urllib.error.URLError, TimeoutError, KeyError, ValueError, json.JSONDecodeError):
@@ -120,10 +170,12 @@ def template_tip(w: Wrapped) -> str:
     return "Turn on a budget alert for next year at 10% above this year's monthly average."
 
 
-def roast(w: Wrapped, p: Personality, use_ai: bool = True) -> tuple[list[str], str, bool]:
-    """Returns (lines, tip, came_from_ai)."""
+def roast(w: Wrapped, p: Personality, use_ai: bool = True, mode: str = "auto") -> tuple[list[str], str, bool, str]:
+    """Returns (lines, tip, came_from_ai, mode) where mode is "roast" or "hype"."""
+    mode = decide_mode(w, mode)
     if use_ai:
-        got = ai_roast(w, p)
+        got = ai_roast(w, p, mode=mode)
         if got:
-            return got[0], got[1] or template_tip(w), True
-    return template_roast(w, p), template_tip(w), False
+            return got[0], got[1] or template_tip(w), True, mode
+    lines = template_roast(w, p) if mode == "roast" else template_hype(w, p)
+    return lines, template_tip(w), False, mode

@@ -277,3 +277,56 @@ def test_cli_reports_bad_csv(tmp_path, capsys):
     f.write_text("nothing,useful\n1,2\n")
     assert cli.main(["--csv", str(f), "--out", str(tmp_path / "o")]) == 1
     assert "error:" in capsys.readouterr().err
+
+
+# --------------------------------------------------------------------------- #
+# Roast or hype
+# --------------------------------------------------------------------------- #
+def test_tidy_year_gets_hyped():
+    w = stats.compute(ds_from(week_of({"VMs": 10, "Storage": 6, "SQL Database": 5}, start="2026-01-06", days=10)))
+    assert narrate.waste_signals(w) == []
+    lines, tip, ai, mode = narrate.roast(w, personality.decide(w), use_ai=False)
+    assert mode == "hype" and len(lines) == 3 and not ai
+    assert "steadier" in lines[0]
+
+
+def test_wasteful_year_gets_roasted():
+    rows = week_of({"VMs": 10})  # 14 days incl. 2 full weekends at full price
+    rows.append(("2026-01-10", "Log Analytics", "rg-a", 90))
+    w = stats.compute(ds_from(rows))
+    assert len(narrate.waste_signals(w)) >= 2
+    assert narrate.roast(w, personality.decide(w), use_ai=False)[3] == "roast"
+
+
+def test_demo_year_is_a_roast():
+    w = stats.compute(sources.demo())
+    assert narrate.decide_mode(w) == "roast"
+
+
+def test_mode_can_be_forced():
+    w = stats.compute(sources.demo())
+    lines, _, _, mode = narrate.roast(w, personality.decide(w), use_ai=False, mode="hype")
+    assert mode == "hype" and lines == narrate.template_hype(w, personality.decide(w))
+
+
+def test_ai_gets_mode_and_pg_rules():
+    w = stats.compute(ds_from(week_of({"VMs": 10})))
+    seen = {}
+
+    def opener(req, timeout):
+        body = json.loads(req.data)
+        seen["system"] = body["messages"][0]["content"]
+        seen["facts"] = json.loads(body["messages"][1]["content"])
+        reply = {"lines": ["a", "b", "c"], "tip": "t"}
+        return _Resp(json.dumps({"choices": [{"message": {"content": json.dumps(reply)}}]}).encode())
+
+    env = {"AI_API_KEY": "k", "AI_ENDPOINT": "https://x.openai.azure.com/"}
+    assert narrate.ai_roast(w, personality.decide(w), env=env, opener=opener, mode="hype") == (["a", "b", "c"], "t")
+    assert seen["facts"]["mode"] == "hype"
+    assert "PG" in seen["system"] and "no swearing" in seen["system"]
+
+
+def test_story_heading_follows_mode(tmp_path, monkeypatch):
+    monkeypatch.delenv("AI_API_KEY", raising=False)
+    assert cli.main(["--demo", "--out", str(tmp_path), "--mode", "hype"]) == 0
+    assert "You crushed it" in (tmp_path / "wrapped.html").read_text()

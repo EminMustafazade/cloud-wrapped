@@ -2,7 +2,7 @@
 
 Spotify Wrapped, but for your Azure bill.
 
-Point it at a subscription and it builds a year-in-review story: what you spent, your top services, your biggest month, the day your bill spiked (and what caused it), how much of your spend landed on weekends, which service grew fastest, your "cloud personality", a short roast, and how much Azure Advisor thinks you're leaving on the table. It also makes a 1080x1350 card sized for LinkedIn and Instagram.
+Point it at a subscription and it builds a year-in-review story: what you spent, your top services, your biggest month, the day your bill spiked (and what caused it), how much of your spend landed on weekends, which service grew fastest, your "cloud personality", a roast or a hype-up depending on how the year went, and how much Azure Advisor thinks you're leaving on the table. It also makes a 1080x1350 card sized for LinkedIn and Instagram.
 
 ![Cloud Wrapped card](docs/card-demo.png)
 
@@ -57,10 +57,10 @@ You need Cost Management Reader (or Reader) on the subscription. Nothing is writ
 | Weekends | Share of spend on Saturday and Sunday. Dev clusters that never scale down show up here. |
 | Fastest grower | Daily average of each service in the first vs last quarter of the period |
 | Cloud personality | Rules, not vibes: AI Pioneer, Night Owl, Watcher, Collector, Data Hoarder, Explorer, Heavy Lifter or Minimalist, with the reason shown |
-| Roast | Template lines built from your numbers, or written by an LLM if you configure one |
+| Roast or hype | Counts waste signals: a spike over 3x, full-price weekends, Advisor savings over 10% of spend, a service that grew 3x, one service over 60% of the bill. Two or more and you get roasted, otherwise you get hyped up. Force it with `--mode roast` or `--mode hype`. Always PG. |
 | Left on the table | Azure Advisor's annual savings estimate |
 
-## Optional: AI roast
+## Optional: AI writer
 
 Uses the same settings as [ai-terraform-pr-reviewer](https://github.com/EminMustafazade/ai-terraform-pr-reviewer):
 
@@ -71,7 +71,7 @@ export AI_MODEL=gpt-5-mini        # your deployment name
 cloud-wrapped --azure
 ```
 
-The model only gets the summary facts (totals, top service, spike date and so on), never resource names, and is told not to invent numbers. If the call fails or returns something unusable, the template roast is used. `--no-ai` turns it off.
+The model only gets the summary facts (totals, top service, spike date and so on), never resource names, and is told not to invent numbers. It is also told to keep it PG. If the call fails or returns something unusable, the template lines are used. `--no-ai` turns it off.
 
 ## Sharing safely
 
