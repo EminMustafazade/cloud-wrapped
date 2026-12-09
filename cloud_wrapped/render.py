@@ -33,6 +33,12 @@ def _wrap(text: str, width: int) -> list[str]:
         lines.append(cur)
     if len(lines) > 2:  # keep the card tidy: two lines max
         lines = [lines[0], _clip(" ".join(lines[1:]), width)]
+    if len(lines) == 2 and len(lines[1].split()) < 3:
+        # Don't leave one lonely word on line two: split the text roughly in half instead.
+        words = text.split()
+        best = min(range(1, len(words)),
+                   key=lambda k: abs(len(" ".join(words[:k])) - len(" ".join(words[k:]))))
+        lines = [" ".join(words[:best]), " ".join(words[best:])]
     return lines
 
 

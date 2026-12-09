@@ -353,3 +353,8 @@ def test_template_lines_are_short():
 
 def test_semicolons_become_periods():
     assert narrate._clean("Steady; impressive") == "Steady. impressive"
+
+
+def test_wrap_avoids_a_lonely_last_word():
+    lines = render._wrap("Virtual Machines carried the year like gym bros, 55% of the load.", 64)
+    assert len(lines) == 2 and len(lines[1].split()) >= 3
