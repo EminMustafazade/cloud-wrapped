@@ -222,7 +222,8 @@ def test_ai_roast_uses_azure_endpoint_and_parses_json():
     def opener(req, timeout):
         seen["url"] = req.full_url
         seen["key"] = req.get_header("Api-key")
-        seen["facts"] = json.loads(json.loads(req.data)["messages"][1]["content"])
+        seen["body"] = json.loads(req.data)
+        seen["facts"] = json.loads(seen["body"]["messages"][1]["content"])
         reply = {"roast": ["one", "two", "three"], "tip": "do a thing"}
         return _Resp(json.dumps({"choices": [{"message": {"content": json.dumps(reply)}}]}).encode())
 
@@ -231,6 +232,7 @@ def test_ai_roast_uses_azure_endpoint_and_parses_json():
     assert out == (["one", "two", "three"], "do a thing")
     assert seen["url"] == "https://x.openai.azure.com/openai/v1/chat/completions" and seen["key"] == "k"
     assert seen["facts"]["top_service"] == "VMs"
+    assert seen["body"]["max_completion_tokens"] == 2000 and seen["body"]["reasoning_effort"] == "low"
 
 
 def test_ai_roast_falls_back_on_garbage():

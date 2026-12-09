@@ -142,7 +142,11 @@ def ai_roast(w: Wrapped, p: Personality, env=os.environ, opener=urllib.request.u
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": json.dumps({"mode": mode, **facts(w, p)}, indent=1)},
         ],
+        # Hard cap on what one run can cost. Three short lines and a tip need far less than this.
+        "max_completion_tokens": 2000,
     }
+    if model.startswith(("gpt-5", "o3", "o4")):
+        body["reasoning_effort"] = "low"  # reasoning tokens are billed as output, keep them small
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST")
     req.add_header("Content-Type", "application/json")
     for k, v in headers.items():
