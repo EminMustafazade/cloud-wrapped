@@ -10,6 +10,8 @@ Point it at a subscription and it builds a year-in-review story: what you spent,
 
 ![How it works](docs/architecture.png)
 
+**[Click through a live demo](https://eminmustafazade.github.io/cloud-wrapped/demo/)** (made-up data, nothing to install)
+
 ## Try it
 
 ```bash

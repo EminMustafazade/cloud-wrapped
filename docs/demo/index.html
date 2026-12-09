@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Wrapped 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #12052a; color: #fff;
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; overflow: hidden; }
+  .bars { position: fixed; top: 14px; left: 14px; right: 14px; display: flex; gap: 6px; z-index: 5; }
+  .bars i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.25); }
+  .bars i.on { background: #fff; }
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: center;
+    padding: 8vh 8vw; animation: in .5s ease both; }
+  .slide.active { display: flex; }
+  @keyframes in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .s0 { background: radial-gradient(circle at 80% 10%, #ff4d8d55, transparent 50%), linear-gradient(135deg, #1b0b3a, #3a0f5c); }
+  .s1 { background: radial-gradient(circle at 10% 90%, #4dd4ff44, transparent 50%), linear-gradient(135deg, #0b1f4a, #0b3a7a); }
+  .s2 { background: radial-gradient(circle at 90% 80%, #ffb54744, transparent 50%), linear-gradient(135deg, #3a0f2c, #5c0f3a); }
+  .s3 { background: radial-gradient(circle at 20% 20%, #3ee0a144, transparent 50%), linear-gradient(135deg, #062a2a, #0b4a4a); }
+  .s4 { background: radial-gradient(circle at 70% 30%, #8b7bff55, transparent 50%), linear-gradient(135deg, #1b0b3a, #22106a); }
+  h1 { font-size: clamp(48px, 10vw, 120px); line-height: 1; font-weight: 900; }
+  .pre { font-size: clamp(20px, 3vw, 32px); color: #ffb547; font-weight: 700; margin-bottom: 2vh; }
+  .big { font-size: clamp(72px, 16vw, 200px); font-weight: 900; line-height: 1; }
+  .mid { font-size: clamp(40px, 8vw, 96px); font-weight: 900; line-height: 1.05; }
+  .accent { color: #4dd4ff; }
+  .sub { font-size: clamp(18px, 2.6vw, 30px); margin-top: 2.5vh; color: #e7e0ff; max-width: 900px; }
+  .why { margin-top: 2vh; color: #bdb3e6; font-size: clamp(16px, 2vw, 22px); }
+  .hint { margin-top: 4vh; color: #bdb3e6; }
+  .list { list-style: none; max-width: 760px; }
+  .list li { display: flex; justify-content: space-between; gap: 24px; font-size: clamp(18px, 2.6vw, 30px);
+    padding: 1.4vh 0; border-bottom: 1px solid rgba(255,255,255,.15); }
+  .roast { list-style: none; max-width: 900px; }
+  .roast li { font-size: clamp(20px, 3vw, 36px); font-weight: 700; margin: 2vh 0; line-height: 1.25; }
+  .tip { font-size: clamp(26px, 4vw, 52px); font-weight: 800; max-width: 900px; line-height: 1.2; }
+  .chart { width: min(600px, 84vw); margin-top: 4vh; }
+  .cardwrap svg { height: 78vh; width: auto; max-width: 84vw; border-radius: 18px; box-shadow: 0 20px 60px #0008; }
+  .nav { position: fixed; inset: 0; display: flex; z-index: 4; }
+  .nav div { flex: 1; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<section class="slide s0"><h1>Cloud Wrapped<br>2026</h1><p class="sub">Contoso Production</p><p class="hint">Tap or press → to start</p></section>
+<section class="slide s1"><p class="pre">This year you spent</p><div class="big">$42.2K</div><p class="sub">across 10 services, about $116 a day.</p></section>
+<section class="slide s2"><p class="pre">Your number one was</p><div class="mid">Virtual Machines</div><p class="sub">$14.3K, or 34% of everything.</p></section>
+<section class="slide s3"><p class="pre">Your top 5</p><ol class="list"><li><span>1. Virtual Machines</span><b>$14.3K</b></li><li><span>2. SQL Database</span><b>$7,677</b></li><li><span>3. Azure Kubernetes Service</span><b>$5,090</b></li><li><span>4. Azure App Service</span><b>$4,349</b></li><li><span>5. Storage</span><b>$3,452</b></li></ol></section>
+<section class="slide s4"><p class="pre">Your biggest month was</p><div class="mid">September</div><p class="sub">$4,218</p><svg viewBox="0 0 600 320" class="chart" role="img" aria-label="Monthly spend"><rect x="6.0" y="77.6" width="38.0" height="202.4" rx="6" fill="#8b7bff"/><text x="25.0" y="306" text-anchor="middle" font-size="16" fill="#cfc6f0">Jan</text><rect x="56.0" y="97.9" width="38.0" height="182.1" rx="6" fill="#8b7bff"/><text x="75.0" y="306" text-anchor="middle" font-size="16" fill="#cfc6f0">Feb</text><rect x="106.0" y="77.2" width="38.0" height="202.8" rx="6" fill="#8b7bff"/><text x="125.0" y="306" text-anchor="middle" font-size="16" fill="#cfc6f0">Mar</text><rect x="156.0" y="81.2" width="38.0" height="198.8" rx="6" fill="#8b7bff"/><text x="175.0" y="306" text-anchor="middle" font-size="16" fill="#cfc6f0">Apr</text><rect x="206.0" y="75.7" width="38.0" height="204.3" rx="6" fill="#8b7bff"/><text x="225.0" y="306" text-anchor="middle" font-size="16" fill="#cfc6f0">May</text><rect x="256.0" y="52.9" width="38.0" height="227.1" rx="6" fill="#8b7bff"/><text x="275.0" y="306" text-anchor="middle" font-size="16" fill="#cfc6f0">Jun</text><rect x="306.0" y="72.2" width="38.0" height="207.8" rx="6" fill="#8b7bff"/><text x="325.0" y="306" text-anchor="middle" font-size="16" fill="#cfc6f0">Jul</text><rect x="356.0" y="69.6" width="38.0" height="210.4" rx="6" fill="#8b7bff"/><text x="375.0" y="306" text-anchor="middle" font-size="16" fill="#cfc6f0">Aug</text><rect x="406.0" y="20.0" width="38.0" height="260.0" rx="6" fill="#ff4d8d"/><text x="425.0" y="306" text-anchor="middle" font-size="16" fill="#cfc6f0">Sep</text><rect x="456.0" y="56.5" width="38.0" height="223.5" rx="6" fill="#8b7bff"/><text x="475.0" y="306" text-anchor="middle" font-size="16" fill="#cfc6f0">Oct</text><rect x="506.0" y="52.4" width="38.0" height="227.6" rx="6" fill="#8b7bff"/><text x="525.0" y="306" text-anchor="middle" font-size="16" fill="#cfc6f0">Nov</text><rect x="556.0" y="23.3" width="38.0" height="256.7" rx="6" fill="#8b7bff"/><text x="575.0" y="306" text-anchor="middle" font-size="16" fill="#cfc6f0">Dec</text></svg></section>
+<section class="slide s0"><p class="pre">Remember September 19?</p><div class="big">3.6x</div><p class="sub">a normal day. $399 in one day, $295 of it on Log Analytics.</p></section>
+<section class="slide s1"><p class="pre">Weekends were</p><div class="big">29%</div><p class="sub">of your spend. Your cloud does not take Saturdays off.</p></section>
+<section class="slide s2"><p class="pre">Fastest growing</p><div class="mid">Azure OpenAI</div><p class="sub">from $0.00 a day to $19 a day.</p></section>
+<section class="slide s3"><p class="pre">Your cloud personality</p><div class="mid accent">The AI Pioneer</div><p class="sub">Your tokens grew faster than your coffee budget.</p><p class="why">Because AI services were 6% of spend and Azure OpenAI grew fastest.</p></section>
+<section class="slide s4"><p class="pre">The roast</p><ul class="roast"><li>Virtual Machines ate 34% of your budget. It&#x27;s not a service anymore, it&#x27;s a lifestyle.</li><li>On September 19 you spent 3.6x a normal day, mostly on Log Analytics. Somebody left something on.</li><li>Your weekends cost the same as your weekdays. The cloud doesn&#x27;t take Saturdays off, and neither did your dev cluster.</li></ul></section>
+<section class="slide s0"><p class="pre">Left on the table</p><div class="big">$8,202</div><p class="sub">a year, according to Azure Advisor</p><ol class="list"><li><span>Right-size or shut down underutilized virtual machines</span><b>$4,210/yr</b></li><li><span>Buy reserved instances to save over pay-as-you-go</span><b>$3,380/yr</b></li><li><span>Delete unattached managed disks</span><b>$612/yr</b></li></ol></section>
+<section class="slide s1"><p class="pre">One thing to do in 2027</p><div class="tip">Start with: Right-size or shut down underutilized virtual machines.</div></section>
+<section class="slide s2"><div class="cardwrap"><svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b0b3a"/><stop offset="0.55" stop-color="#3a0f5c"/><stop offset="1" stop-color="#0b3a7a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0.1" r="0.6">
+      <stop offset="0" stop-color="#ff4d8d" stop-opacity="0.55"/><stop offset="1" stop-color="#ff4d8d" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #fff; }
+      .k { font-size: 22px; letter-spacing: 3px; font-weight: 700; fill: #ffb547; }
+      .v { font-size: 40px; font-weight: 800; }
+      .label { font-size: 28px; font-weight: 600; }
+      .small { font-size: 24px; fill: #d9d2f5; }
+      .quote { font-size: 27px; font-style: italic; fill: #f2ecff; }
+    </style>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#bg)"/>
+  <rect width="1080" height="1350" fill="url(#glow)"/>
+  <circle cx="960" cy="1210" r="260" fill="#4dd4ff" opacity="0.08"/>
+
+  <text x="80" y="120" class="k">CLOUD WRAPPED 2026</text>
+  <text x="80" y="178" class="small">Contoso Production</text>
+
+  <text x="80" y="300" class="small">This year in Azure you spent</text>
+  <text x="80" y="410" font-size="128" font-weight="900">$42.2K</text>
+
+  <text x="80" y="500" class="k">YOUR CLOUD PERSONALITY</text>
+  <text x="80" y="562" font-size="54" font-weight="800" fill="#4dd4ff">The AI Pioneer</text>
+  <text x="80" y="604" class="small">because AI services were 6% of spend and Azure OpenAI grew fastest</text>
+
+  <text x="80" y="668" class="k">TOP SERVICES</text>
+  <text x="80" y="710" class="label">1. Virtual Machines</text><rect x="520" y="686" width="340" height="34" rx="17" fill="#ff4d8d"/><text x="874" y="712" class="small">$14.3K</text><text x="80" y="770" class="label">2. SQL Database</text><rect x="520" y="746" width="183" height="34" rx="17" fill="#ffb547"/><text x="717" y="772" class="small">$7,677</text><text x="80" y="830" class="label">3. Azure Kubernetes Service</text><rect x="520" y="806" width="121" height="34" rx="17" fill="#4dd4ff"/><text x="655" y="832" class="small">$5,090</text><text x="80" y="890" class="label">4. Azure App Service</text><rect x="520" y="866" width="104" height="34" rx="17" fill="#8b7bff"/><text x="638" y="892" class="small">$4,349</text><text x="80" y="950" class="label">5. Storage</text><rect x="520" y="926" width="82" height="34" rx="17" fill="#3ee0a1"/><text x="616" y="952" class="small">$3,452</text>
+
+  <text x="80" y="1036" class="k">BIGGEST SPIKE</text><text x="80" y="1080" class="v">Sep 19</text><text x="80" y="1114" class="small">3.6x a normal day · Log Analytics</text>
+  <text x="580" y="1036" class="k">LEFT ON THE TABLE</text><text x="580" y="1080" class="v">$8,202/yr</text><text x="580" y="1114" class="small">per Azure Advisor</text>
+
+  <text x="80" y="1176" class="quote">“Virtual Machines ate 34% of your budget. It&#x27;s not a service</text><text x="80" y="1214" class="quote">anymore, it&#x27;s a lifestyle.”</text>
+
+  <text x="80" y="1300" class="small">10 services · 365 days · $116/day</text>
+  <g transform="translate(890 1300) scale(1.0)" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+    <text x="0" y="0" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="34" fill="#ffffff" stroke="none">E.M</text>
+    <circle cx="84" cy="-11" r="14" stroke-width="2.6"/>
+    <circle cx="79" cy="-15" r="1.8" fill="#ffffff" stroke="none"/>
+    <circle cx="89" cy="-15" r="1.8" fill="#ffffff" stroke="none"/>
+    <path d="M77 -8 Q84 -1 91 -8" stroke-width="2.4"/>
+  </g>
+</svg></div><p class="hint">Right-click the card to save it, or use card.png from the output folder.</p></section>
+<div class="nav"><div id="prev"></div><div id="next"></div></div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const bars = [...document.querySelectorAll('.bars i')];
+  let i = 0;
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    bars.forEach((b, k) => b.classList.toggle('on', k <= i));
+    // The last slide holds the card: let clicks reach it so it can be saved.
+    document.querySelector('.nav').style.pointerEvents = i === slides.length - 1 ? 'none' : 'auto';
+  }
+  document.getElementById('next').onclick = () => show(i + 1);
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', ' ', 'Enter'].includes(e.key)) show(i + 1);
+    if (e.key === 'ArrowLeft') show(i - 1);
+  });
+  show(0);
+</script>
+</body>
+</html>
