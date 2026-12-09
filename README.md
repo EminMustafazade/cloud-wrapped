@@ -1,5 +1,7 @@
 # Cloud Wrapped
 
+[![CI](https://github.com/EminMustafazade/cloud-wrapped/actions/workflows/ci.yml/badge.svg)](https://github.com/EminMustafazade/cloud-wrapped/actions/workflows/ci.yml)
+
 Spotify Wrapped, but for your Azure bill.
 
 Point it at a subscription and it builds a year-in-review story: what you spent, your top services, your biggest month, the day your bill spiked (and what caused it), how much of your spend landed on weekends, which service grew fastest, your "cloud personality", a roast or a hype-up depending on how the year went, and how much Azure Advisor thinks you're leaving on the table. It also makes a 1080x1350 card sized for LinkedIn and Instagram.
