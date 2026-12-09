@@ -70,58 +70,61 @@ def decide_mode(w: Wrapped, requested: str = "auto") -> str:
 def template_hype(w: Wrapped, p: Personality) -> list[str]:
     lines = []
     if not w.spike:
-        lines.append(f"{w.days} days and not one wild spike. Your bill was steadier than most people's sleep schedule.")
+        lines.append("Not one wild spike all year. Your bill sleeps better than you do.")
     else:
-        lines.append(f"Your worst day was only {w.spike.times_normal:.1f}x a normal one. Some teams would frame that.")
+        lines.append(f"Your worst day was only {w.spike.times_normal:.1f}x normal. Some teams would frame that.")
     if w.weekend_share <= 0.27:
-        lines.append(f"Only {w.weekend_share:.0%} of your spend landed on weekends. Your resources know how to rest.")
+        lines.append("Weekends off. Your cloud has better boundaries than most people.")
     else:
-        lines.append(f"You kept it to {w.service_count} services. No shiny-object syndrome here.")
+        lines.append(f"Only {w.service_count} services. No shiny-object syndrome here.")
     if w.total and w.savings_total / w.total <= 0.10:
         if w.savings_total:
-            lines.append(f"Azure Advisor could only find {money(w.savings_total, w.currency)} a year to cut. You left it almost nothing to do.")
+            lines.append("Azure Advisor checked your bill and found nothing to say.")
         else:
-            lines.append("Azure Advisor had zero cost tips for you. It's basically bored.")
+            lines.append("Azure Advisor had zero tips for you. It's bored now.")
     else:
-        lines.append(f"{money(w.daily_avg, w.currency)} a day, every day, no drama. That's what good platform work looks like.")
+        lines.append(f"{money(w.daily_avg, w.currency)} a day, zero drama. Textbook platform work.")
     return lines[:3]
 
 
 def template_roast(w: Wrapped, p: Personality) -> list[str]:
     lines = []
     top, cost = w.top_services[0]
-    lines.append(f"{top} ate {cost / w.total:.0%} of your budget. It's not a service anymore, it's a lifestyle.")
+    lines.append(f"{top} ate {cost / w.total:.0%} of your budget. That's not a service, that's a roommate.")
     if w.spike:
-        lines.append(f"On {w.spike.day:%B %d} you spent {w.spike.times_normal:.1f}x a normal day, "
-                     f"mostly on {w.spike.top_service}. Somebody left something on.")
+        lines.append(f"{w.spike.day:%B %d}: {w.spike.times_normal:.1f}x a normal day. Somebody left something on.")
     if w.weekend_share > 0.27:
-        lines.append("Your weekends cost the same as your weekdays. The cloud doesn't take Saturdays off, and neither did your dev cluster.")
+        lines.append("Your dev cluster has never heard of a weekend.")
     elif w.fastest_grower:
-        lines.append(f"{w.fastest_grower[0]} went from {money(w.fastest_grower[1], w.currency)} a day "
-                     f"to {money(w.fastest_grower[2], w.currency)}. That escalated.")
+        lines.append(f"{w.fastest_grower[0]} grew {w.fastest_grower[2] / max(w.fastest_grower[1], 0.01):.0f}x. That escalated quickly.")
     if w.savings_total:
-        lines.append(f"Azure Advisor found {money(w.savings_total, w.currency)} a year you could save. "
-                     "It's been trying to tell you.")
+        lines.append(f"Azure Advisor found {money(w.savings_total, w.currency)} in savings. It's been texting you.")
     return lines[:3]
 
 
 SYSTEM_PROMPT = """You write one slide for a "Cloud Wrapped", a Spotify-Wrapped-style recap of a year of Azure spending.
 The facts include "mode".
-- mode "roast": the year had some waste. Tease them about it, playful and cheeky, never mean.
-- mode "hype": the year was well run. Hype them up like a proud coach, specific and genuine, not cheesy.
-Write exactly 3 short lines (max 22 words each). Each line is a joke or a compliment, never a plain summary of stats.
-Line 1 goes on the share card by itself, so make it the most quotable line and make it work without any context.
+- mode "roast": the year had some waste. Roast them like a friend at a party: quick, cheeky, never mean.
+- mode "hype": the year was well run. Hype them up, but keep it funny, not motivational-poster.
+Write exactly 3 lines. Each line is ONE punchline, 12 words or fewer. Short is funnier.
+Use at most one number per line. Never list stats. Never explain the joke.
+Good examples of the style (do not reuse them):
+  "Your VMs worked harder than you did."
+  "December 8th called. It wants its API Management bill back."
+  "Weekends off. Even your cloud has better boundaries than most people."
+Line 1 goes on the share card by itself, so it must be the funniest and work without context.
 Do not start a line with a date range or the total.
-Do not use em dashes or en dashes. Use commas or periods.
+Do not use em dashes, en dashes or semicolons.
 Keep it PG: family friendly, no swearing, no innuendo, nothing about anyone's job being at risk.
 Use ONLY the numbers and facts given. Do not invent numbers, services, dates or causes.
-Then one practical tip (max 25 words) based on the facts.
+Then one practical tip, 20 words or fewer, based on the facts.
 Reply as JSON: {"lines": ["line 1", "line 2", "line 3"], "tip": "..."}"""
 
 
 def _clean(text) -> str:
     """Models love dashes. The card doesn't."""
     t = str(text).strip()
+    t = t.replace("; ", ". ")
     for dash in (" \u2014 ", "\u2014", " \u2013 ", "\u2013"):
         t = t.replace(dash, ", " if dash.startswith(" ") else ", ")
     return t.replace(" ,", ",").replace(",,", ",")

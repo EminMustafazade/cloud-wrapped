@@ -289,7 +289,7 @@ def test_tidy_year_gets_hyped():
     assert narrate.waste_signals(w) == []
     lines, tip, ai, mode = narrate.roast(w, personality.decide(w), use_ai=False)
     assert mode == "hype" and len(lines) == 3 and not ai
-    assert "steadier" in lines[0]
+    assert "sleeps better" in lines[0]
 
 
 def test_wasteful_year_gets_roasted():
@@ -340,4 +340,16 @@ def test_ai_lines_lose_their_dashes():
 
 
 def test_prompt_bans_dashes_and_summaries():
-    assert "em dashes" in narrate.SYSTEM_PROMPT and "quotable" in narrate.SYSTEM_PROMPT
+    assert "em dashes" in narrate.SYSTEM_PROMPT and "12 words or fewer" in narrate.SYSTEM_PROMPT
+
+
+def test_template_lines_are_short():
+    for ds in (sources.demo(), ds_from(week_of({"VMs": 10, "Storage": 6, "SQL Database": 5}, start="2026-01-06", days=10))):
+        w = stats.compute(ds)
+        p = personality.decide(w)
+        for line in narrate.template_roast(w, p) + narrate.template_hype(w, p):
+            assert len(line.split()) <= 14, line
+
+
+def test_semicolons_become_periods():
+    assert narrate._clean("Steady; impressive") == "Steady. impressive"
