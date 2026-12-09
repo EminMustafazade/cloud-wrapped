@@ -135,4 +135,6 @@ def money(amount: float, currency: str = "USD") -> str:
         return f"{symbol}{amount/1000:,.0f}K{suffix}"
     if amount >= 10_000:
         return f"{symbol}{amount/1000:,.1f}K{suffix}"
+    if amount < 10:
+        return f"{symbol}{amount:,.2f}{suffix}"  # small bills: $0.20, not $0
     return f"{symbol}{amount:,.0f}{suffix}"

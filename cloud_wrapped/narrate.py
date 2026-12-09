@@ -109,11 +109,22 @@ SYSTEM_PROMPT = """You write one slide for a "Cloud Wrapped", a Spotify-Wrapped-
 The facts include "mode".
 - mode "roast": the year had some waste. Tease them about it, playful and cheeky, never mean.
 - mode "hype": the year was well run. Hype them up like a proud coach, specific and genuine, not cheesy.
-Write exactly 3 short lines (max 22 words each).
+Write exactly 3 short lines (max 22 words each). Each line is a joke or a compliment, never a plain summary of stats.
+Line 1 goes on the share card by itself, so make it the most quotable line and make it work without any context.
+Do not start a line with a date range or the total.
+Do not use em dashes or en dashes. Use commas or periods.
 Keep it PG: family friendly, no swearing, no innuendo, nothing about anyone's job being at risk.
 Use ONLY the numbers and facts given. Do not invent numbers, services, dates or causes.
 Then one practical tip (max 25 words) based on the facts.
 Reply as JSON: {"lines": ["line 1", "line 2", "line 3"], "tip": "..."}"""
+
+
+def _clean(text) -> str:
+    """Models love dashes. The card doesn't."""
+    t = str(text).strip()
+    for dash in (" \u2014 ", "\u2014", " \u2013 ", "\u2013"):
+        t = t.replace(dash, ", " if dash.startswith(" ") else ", ")
+    return t.replace(" ,", ",").replace(",,", ",")
 
 
 def ai_roast(w: Wrapped, p: Personality, env=os.environ, opener=urllib.request.urlopen,
@@ -157,7 +168,7 @@ def ai_roast(w: Wrapped, p: Personality, env=os.environ, opener=urllib.request.u
         content = data["choices"][0]["message"]["content"]
         content = re.sub(r"^```(?:json)?\s*|\s*```$", "", content.strip())
         out = json.loads(content, strict=False)
-        roast = [str(x).strip() for x in (out.get("lines") or out.get("roast") or []) if str(x).strip()][:3]
+        roast = [_clean(x) for x in (out.get("lines") or out.get("roast") or []) if str(x).strip()][:3]
         tip = str(out.get("tip", "")).strip()
         return (roast, tip) if len(roast) >= 2 else None
     except (urllib.error.URLError, TimeoutError, KeyError, ValueError, json.JSONDecodeError):

@@ -147,7 +147,7 @@ def test_empty_dataset_errors():
 
 
 @pytest.mark.parametrize("amount,cur,expected", [
-    (950, "USD", "$950"), (12_345, "USD", "$12.3K"), (250_000, "EUR", "€250K"), (500, "JPY", "500 JPY"),
+    (950, "USD", "$950"), (0.2, "USD", "$0.20"), (5.4, "CAD", "$5.40"), (12_345, "USD", "$12.3K"), (250_000, "EUR", "€250K"), (500, "JPY", "500 JPY"),
 ])
 def test_money(amount, cur, expected):
     assert stats.money(amount, cur) == expected
@@ -332,3 +332,12 @@ def test_story_heading_follows_mode(tmp_path, monkeypatch):
     monkeypatch.delenv("AI_API_KEY", raising=False)
     assert cli.main(["--demo", "--out", str(tmp_path), "--mode", "hype"]) == 0
     assert "You crushed it" in (tmp_path / "wrapped.html").read_text()
+
+
+def test_ai_lines_lose_their_dashes():
+    assert narrate._clean("Steady all year \u2014 impressive") == "Steady all year, impressive"
+    assert "\u2014" not in narrate._clean("a\u2014b")
+
+
+def test_prompt_bans_dashes_and_summaries():
+    assert "em dashes" in narrate.SYSTEM_PROMPT and "quotable" in narrate.SYSTEM_PROMPT
